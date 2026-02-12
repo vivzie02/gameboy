@@ -1,0 +1,55 @@
+Every image or sprite has to be a 8x8 pixel Tile
+    Tiles --> each row of 8 pixels is represented by 2 bytes (each bit is one pixel in 2-bit color mode) 
+    (each row and column is 8 pixels) --> 0xYY (0x just means its written as hexadecimal) 
+    each pixel is defined as the both bytes at the same index --> then each pixel has four possibilities (4 colors), but the right column is the high bits
+
+Game boy dimensions:
+    160x144 pixels
+
+VRAM:
+    video ram
+    memory stored about the sprites...
+
+set_sprite_data(tile_index, number_of_tiles, specify_tile) --> uploads sprite to VRAM (also works with Metasprites, just specify with TILE_COUNT and the tiles...) 
+set_sprite_tile(which_tile_hardware, which_tile_vram) .... which tile in vram is assigned to hardware sprite (0) --> gameboy supports up to 40 sprites on screen
+    does not need to be called for each tile, just use:
+        move_metasprite_ex(metasprite, base_tile, base_prop, base_sprite, x, y) --> basetile is number of first tile, baseprop is property flags, ...
+        have to set palette manually (palettes also have to be loaded into vram)
+
+SHOW_SPRITES; --> enables sprite rendering layer
+SHOW_BKG --> background layer 
+DISPLAY_ON; --> turns on the screen
+
+move_sprite(sprite_index, x_coord, y_coord) --> updates sprite to new position
+wait_vbl_done(); --> waits for vertical blank (VBL) = the moment between screen refreshes, locks the game to around 60fpss --> final wait of game loop 
+
+Tile map 
+    the map is an array of numbers (2d)
+    each tile (coordinate) is again 8x8 pixels
+
+set_bkg_data(start_tile, num_tiles, data) --> loads tiles into VRAM (FOR SINGLE TILES)
+set_bkg_tiles(x, y, w, h, map_data) --> draws the tile map on screen
+
+fill_bkg_rect(x, y, width, height, tile_number); --> fills part of the background with the same tile number
+
+collision --> not available, just check if tile at future location would be walkable or not
+
+Bitwise and for button input --> (keys & J_LEFT)
+
+single objects do not have to be confined to a single tile, they can span multiple tiles, as long as they fit together
+
+design sprites 16x16 (Piskel) and then convert to byte array via "png2asset" (command line - from gbdk)
+    again like before one tile has 2 bits per pixel, each row is one tile, in that row it is high-bit, low-bit, high-bit, low-bit, ...
+    Metasprites:
+        group of several 8x8 tiles
+        tells the compiler where to draw the tiles together to create the bigger sprite 
+        16x16: 
+            [0][2]
+            [1][3]
+        METASPR_ITEM(y_offset, x_offset, tile_index, properties) --> offsets are relative to the sprite origin (origin "moves", so always have to take that as reference)
+
+        METASPR_TERM --> end of sprite pieces for this frame 
+
+        _metasprites[1] = .... --> will contain multiple frames in animation
+
+        set flags for color mode --> CFLAGS = -W -O2 -Wall -Wc-C -Wm-yC
