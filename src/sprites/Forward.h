@@ -13,7 +13,7 @@
 #define Forward_TILE_H 16
 #define Forward_WIDTH 16
 #define Forward_HEIGHT 16
-#define Forward_TILE_COUNT 6
+#define Forward_TILE_COUNT 8
 #define Forward_PALETTE_COUNT 1
 #define Forward_COLORS_PER_PALETTE 4
 #define Forward_TOTAL_COLORS 4
@@ -26,6 +26,6 @@ extern const metasprite_t* const Forward_metasprites[4];
 BANKREF_EXTERN(Forward)
 
 extern const palette_color_t Forward_palettes[4];
-extern const uint8_t Forward_tiles[96];
+extern const uint8_t Forward_tiles[128];
 
 #endif
